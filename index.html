@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan de Mantenimiento - Cámaras Analógicas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#5D5CDE',
+                        'bg-light': '#FFFFFF',
+                        'bg-dark': '#181818'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-bg-light dark:bg-bg-dark min-h-screen transition-colors duration-200">
+    <div class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+                Plan de Mantenimiento Técnico
+            </h1>
+            <p class="text-gray-600 dark:text-gray-300">Sistema de Videovigilancia Analógica</p>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-8">
+            <div class="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-700">
+                <button onclick="showTab('camaras')" id="tab-camaras" class="tab-button px-6 py-3 font-medium border-b-2 border-primary text-primary">
+                    Cámaras
+                </button>
+                <button onclick="showTab('cronograma')" id="tab-cronograma" class="tab-button px-6 py-3 font-medium border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-primary">
+                    Cronograma
+                </button>
+                <button onclick="showTab('materiales')" id="tab-materiales" class="tab-button px-6 py-3 font-medium border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-primary">
+                    Materiales
+                </button>
+                <button onclick="showTab('conceptos')" id="tab-conceptos" class="tab-button px-6 py-3 font-medium border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-primary">
+                    Conceptos
+                </button>
+                <button onclick="showTab('instalacion')" id="tab-instalacion" class="tab-button px-6 py-3 font-medium border-b-2 border-transparent text-gray-500 dark:text-gray-400 hover:text-primary">
+                    Instalación
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content">
+            <!-- Cámaras Tab -->
+            <div id="camaras-content" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="camera-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Cámara 01</h3>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Ubicación:</span> Entrada principal</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Modelo:</span> Hikvision DS-2CE16D0T</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Resolución:</span> 1080p (2MP)</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Último mantenimiento:</span> 15/11/2024</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Próximo:</span> 15/02/2025</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-4 h-4 bg-yellow-500 rounded-full mr-3"></div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Cámara 02</h3>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Ubicación:</span> Estacionamiento</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Modelo:</span> Dahua HAC-HFW1200T</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Resolución:</span> 1080p (2MP)</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Último mantenimiento:</span> 01/11/2024</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Próximo:</span> 01/01/2025</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-4 h-4 bg-green-500 rounded-full mr-3"></div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Cámara 03</h3>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Ubicación:</span> Área de trabajo</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Modelo:</span> Hikvision DS-2CE56D0T</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Resolución:</span> 1080p (2MP)</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Último mantenimiento:</span> 20/11/2024</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Próximo:</span> 20/02/2025</p>
+                        </div>
+                    </div>
+
+                    <div class="camera-card bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 border border-gray-200 dark:border-gray-700">
+                        <div class="flex items-center mb-4">
+                            <div class="w-4 h-4 bg-red-500 rounded-full mr-3"></div>
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Cámara 04</h3>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Ubicación:</span> Salida trasera</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Modelo:</span> Dahua HAC-HDW1200E</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Resolución:</span> 1080p (2MP)</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Último mantenimiento:</span> 25/10/2024</p>
+                            <p class="text-gray-600 dark:text-gray-300"><span class="font-medium">Próximo:</span> 25/12/2024</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center">
+                    <div class="flex items-center space-x-6 text-sm">
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
+                            <span class="text-gray-600 dark:text-gray-300">Óptimo</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                            <span class="text-gray-600 dark:text-gray-300">Atención</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                            <span class="text-gray-600 dark:text-gray-300">Urgente</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cronograma Tab -->
+            <div id="cronograma-content" class="tab-content hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                    <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Cronograma de Mantenimiento</h3>
+                    </div>
+                    <div class="p-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border-l-4 border-red-500">
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-white">Mantenimiento Urgente</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Cámara 04 - Salida trasera</p>
+                                    <p class="text-sm text-red-600 dark:text-red-400">Vencimiento: 25/12/2024</p>
+                                </div>
+                                <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 text-sm rounded-full">
+                                    5 días
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border-l-4 border-yellow-500">
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-white">Mantenimiento Programado</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Cámara 02 - Estacionamiento</p>
+                                    <p class="text-sm text-yellow-600 dark:text-yellow-400">Programado: 01/01/2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 text-sm rounded-full">
+                                    12 días
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-white">Mantenimiento Regular</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Cámara 01 - Entrada principal</p>
+                                    <p class="text-sm text-blue-600 dark:text-blue-400">Programado: 15/02/2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm rounded-full">
+                                    57 días
+                                </span>
+                            </div>
+
+                            <div class="flex items-center justify-between p-4 bg-green-50 dark:bg-green-900/20 rounded-lg border-l-4 border-green-500">
+                                <div>
+                                    <h4 class="font-medium text-gray-900 dark:text-white">Mantenimiento Regular</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-300">Cámara 03 - Área de trabajo</p>
+                                    <p class="text-sm text-green-600 dark:text-green-400">Programado: 20/02/2025</p>
+                                </div>
+                                <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-sm rounded-full">
+                                    62 días
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materiales Tab -->
+            <div id="materiales-content" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Herramientas Básicas</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Destornillador Phillips</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Destornillador plano</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Multímetro digital</span>
+                                    <span class="text-sm text-yellow-600 dark:text-yellow-400">Revisar</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Escalera portátil</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Linterna LED</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Materiales de Limpieza</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Alcohol isopropílico 99%</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Paños de microfibra</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Aire comprimido</span>
+                                    <span class="text-sm text-red-600 dark:text-red-400">Agotado</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Hisopos de algodón</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Protector dieléctrico</span>
+                                    <span class="text-sm text-yellow-600 dark:text-yellow-400">Poco stock</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Componentes de Repuesto</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Cable UTP Cat6</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">100m</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Conectores RJ45</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">20 unidades</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Adaptadores BALUN</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">8 pares</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Cable DC 18AWG</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">50m</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Fuentes de alimentación 12V</span>
+                                    <span class="text-sm text-yellow-600 dark:text-yellow-400">2 unidades</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Soportes de montaje</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">8 unidades</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Lentes de repuesto</span>
+                                    <span class="text-sm text-red-600 dark:text-red-400">Solicitar</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Protección y Sellado</h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Silicona neutra</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Cinta aislante</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Fundas protectoras</span>
+                                    <span class="text-sm text-yellow-600 dark:text-yellow-400">3 unidades</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Desecante (gel sílice)</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-600 dark:text-gray-300">Pasta térmica</span>
+                                    <span class="text-sm text-green-600 dark:text-green-400">Disponible</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conceptos Tab -->
+            <div id="conceptos-content" class="tab-content hidden">
+                <div class="space-y-6">
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Componentes del Sistema</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">DVR (Grabador Digital)</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Dispositivo central que recibe, procesa y almacena las señales de video analógico de todas las cámaras. Convierte la señal analógica a digital para su grabación y visualización.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Cable UTP Cat6</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Cable de par trenzado utilizado para transmitir señales analógicas a través de adaptadores BALUN. Ofrece mayor flexibilidad de instalación y menores costos de cableado.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Adaptadores BALUN</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Dispositivos que convierten señales analógicas para transmisión por cable UTP. Permiten utilizar un solo cable para video y datos, simplificando la instalación.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Fuente de Alimentación 12V</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Suministra la energía eléctrica necesaria para el funcionamiento de las cámaras. Debe proporcionar voltaje estable para evitar daños en los circuitos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Tareas de Mantenimiento</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Limpieza de Lentes</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Eliminación de polvo, suciedad y manchas que reducen la calidad de imagen. Se realiza con alcohol isopropílico y paños de microfibra para evitar rayones.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Verificación de Conexiones</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Inspección de cables, conectores y puntos de unión para detectar corrosión, oxidación o aflojamiento que pueda causar pérdida de señal.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Calibración de Imagen</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Ajuste de parámetros como brillo, contraste, saturación y enfoque para optimizar la calidad de video según las condiciones ambientales.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Inspección de Montaje</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Verificación de la estabilidad y alineación de soportes y bases. Asegura que las cámaras mantengan el ángulo y posición correctos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">Materiales Especializados</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Alcohol Isopropílico 99%</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Solvente de evaporación rápida que no deja residuos. Ideal para limpiar componentes electrónicos sin riesgo de dañar circuitos.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Protector Dieléctrico</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Spray que crea una película protectora sobre conexiones eléctricas, evitando corrosión y cortocircuitos por humedad.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Desecante (Gel Sílice)</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Absorbe humedad del interior de las carcasas de cámaras, previniendo condensación y daños por humedad en componentes internos.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-primary mb-2">Pasta Térmica</h4>
+                                <p class="text-sm text-gray-600 dark:text-gray-300">
+                                    Facilita la transferencia de calor entre componentes electrónicos y disipadores, manteniendo temperaturas operativas seguras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instalación Tab -->
+            <div id="instalacion-content" class="tab-content hidden">
+                <div class="space-y-8">
+                    <!-- Fase 1: Planificación -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 bg-blue-50 dark:bg-blue-900/20 border-b border-gray-200 dark:border-gray-700 rounded-t-lg">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
+                                <span class="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">1</span>
+                                Fase de Planificación y Preparación
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">1.1 Reconocimiento del Sitio</h4>
+                                    <ul class="space-y-2 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Inspeccionar ubicaciones:</strong> Verificar los puntos exactos donde se instalarán las 4 cámaras (entrada principal, estacionamiento, área de trabajo, salida trasera)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Medir distancias:</strong> Calcular los metros de cable UTP Cat6 necesarios desde cada cámara hasta el DVR</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Identificar rutas:</strong> Planear el trayecto de cables evitando interferencias eléctricas y zonas de humedad</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Verificar estructura:</strong> Comprobar que paredes y techos soporten el peso de cámaras y soportes</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">1.2 Preparación de Herramientas y Materiales</h4>
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <h5 class="font-medium text-gray-900 dark:text-white mb-2">Herramientas necesarias:</h5>
+                                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                                    <li>• Taladro con brocas de mampostería</li>
+                                                    <li>• Destornilladores Phillips y plano</li>
+                                                    <li>• Crimpadora para conectores RJ45</li>
+                                                    <li>• Pelacables UTP Cat6</li>
+                                                    <li>• Multímetro digital</li>
+                                                    <li>• Tester de cable UTP</li>
+                                                    <li>• Escalera telescópica</li>
+                                                    <li>• Nivel de burbuja</li>
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-medium text-gray-900 dark:text-white mb-2">Materiales requeridos:</h5>
+                                                <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                                    <li>• 4 Cámaras analógicas CCTV</li>
+                                                    <li>• 1 DVR de 4 canales mínimo</li>
+                                                    <li>• Cable UTP Cat6 (según medición)</li>
+                                                    <li>• 8 Conectores RJ45</li>
+                                                    <li>• 8 Adaptadores BALUN (4 pares)</li>
+                                                    <li>• Cable DC 18AWG para alimentación</li>
+                                                    <li>• 4 Fuentes de alimentación 12V/2A</li>
+                                                    <li>• 4 Soportes de montaje</li>
+                                                    <li>• Tornillos y tacos fisher</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 2: Instalación Física -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 bg-green-50 dark:bg-green-900/20 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
+                                <span class="bg-green-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">2</span>
+                                Fase de Instalación Física de Cámaras
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">2.1 Montaje de Soportes</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Marcar posiciones:</strong> Usar el nivel para marcar la ubicación exacta de cada soporte, asegurando horizontalidad perfecta</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Perforar agujeros:</strong> Utilizar broca de 8mm para mampostería, perforando a 5cm de profundidad mínimo</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Insertar tacos:</strong> Colocar tacos fisher de 8x40mm golpeando suavemente hasta que queden al ras</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Fijar soportes:</strong> Atornillar con tornillos de 6x40mm aplicando torque uniforme sin excederse</span>
+                                        </li>
+                                    </ul>
+                                    <div class="mt-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border-l-4 border-yellow-500">
+                                        <p class="text-sm text-yellow-800 dark:text-yellow-200">
+                                            <strong>⚠️ Precaución:</strong> Verificar que no hay cables eléctricos o tuberías en las zonas de perforación usando detector de metales.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">2.2 Instalación de Cámaras</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Montar cámaras:</strong> Fijar cada cámara al soporte con los tornillos incluidos, asegurando firmeza</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Orientar correctamente:</strong> Ajustar ángulo horizontal y vertical según el área de cobertura deseada</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Proteger conexiones:</strong> Dirigir cables hacia abajo para evitar entrada de agua</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">2.3 Alturas Recomendadas por Ubicación</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-blue-800 dark:text-blue-200 mb-2">Cámara 01 - Entrada Principal</h5>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300">Altura: 2.5-3 metros. Ángulo: 30° hacia abajo. Cobertura: Acceso completo y identificación facial.</p>
+                                        </div>
+                                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-green-800 dark:text-green-200 mb-2">Cámara 02 - Estacionamiento</h5>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300">Altura: 3.5-4 metros. Ángulo: 45° hacia abajo. Cobertura: Vista amplia de vehículos y peatones.</p>
+                                        </div>
+                                        <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-purple-800 dark:text-purple-200 mb-2">Cámara 03 - Área de Trabajo</h5>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300">Altura: 2.8-3.2 metros. Ángulo: 25° hacia abajo. Cobertura: Actividades laborales sin invadir privacidad.</p>
+                                        </div>
+                                        <div class="bg-red-50 dark:bg-red-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-red-800 dark:text-red-200 mb-2">Cámara 04 - Salida Trasera</h5>
+                                            <p class="text-sm text-gray-600 dark:text-gray-300">Altura: 2.7-3 metros. Ángulo: 35° hacia abajo. Cobertura: Control de acceso y seguridad perimetral.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 3: Cableado -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 bg-orange-50 dark:bg-orange-900/20 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
+                                <span class="bg-orange-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">3</span>
+                                Fase de Cableado y Conexiones
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">3.1 Tendido de Cable UTP Cat6</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Medir y cortar:</strong> Cortar cable UTP Cat6 con 2 metros extra por cada tramo para permitir ajustes</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Tender cables:</strong> Pasar cables por canaletas o guardacables, evitando curvas cerradas (radio mínimo 4cm)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Fijar recorrido:</strong> Sujetar cables cada 50cm con grapas aisladas, sin apretar demasiado</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Etiquetar cables:</strong> Identificar cada cable con etiquetas (CAM01, CAM02, CAM03, CAM04)</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">3.2 Preparación de Conectores RJ45</h4>
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded-lg p-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">Proceso de crimpado UTP Cat6 paso a paso:</p>
+                                        <ol class="space-y-2 text-sm text-gray-600 dark:text-gray-300">
+                                            <li><strong>1.</strong> Pelar 12mm de cubierta externa del cable UTP con pelacables especializado</li>
+                                            <li><strong>2.</strong> Desenredar los 4 pares de cables manteniendo las trenzas lo más largas posible</li>
+                                            <li><strong>3.</strong> Ordenar cables según estándar T568B: B-N/B-V/N/V-N/A-N/A</li>
+                                            <li><strong>4.</strong> Cortar cables dejando 13mm desde la cubierta, todos a la misma altura</li>
+                                            <li><strong>5.</strong> Insertar cables en conector RJ45 hasta que toquen el fondo</li>
+                                            <li><strong>6.</strong> Crimpar con herramienta específica aplicando presión firme y uniforme</li>
+                                            <li><strong>7.</strong> Verificar continuidad con tester UTP en todos los pines</li>
+                                        </ol>
+                                        <div class="mt-3 p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border-l-4 border-blue-500">
+                                            <p class="text-sm text-blue-800 dark:text-blue-200">
+                                                <strong>📌 Nota:</strong> Para video analógico por UTP usar solo pares 1-2 (azul) y 3-6 (verde) del cable.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">3.3 Instalación de Adaptadores BALUN</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>BALUN en cámara:</strong> Conectar adaptador BALUN pasivo directamente a la salida de video de cada cámara</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Conexión UTP-BALUN:</strong> Insertar cable UTP en puerto RJ45 del BALUN, verificando click de seguridad</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>BALUN en DVR:</strong> Instalar segundo BALUN en el extremo del DVR para reconvertir señal UTP a analógica</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Proteger conexiones:</strong> Usar fundas termocontraíbles o cinta aislante para proteger conexiones</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">3.4 Instalación de Alimentación DC Separada</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Tender cable DC:</strong> Instalar cable 18AWG por ruta separada desde fuente hasta cada cámara</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Ubicar fuentes:</strong> Instalar fuentes de 12V/2A en gabinete protegido, cerca de toma eléctrica</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Conectar alimentación:</strong> Cable rojo (+) al positivo, negro (-) al negativo. Respetar polaridad</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Verificar voltaje:</strong> Medir 12V DC ±0.5V en terminales de cada cámara con multímetro</span>
+                                        </li>
+                                    </ul>
+                                    <div class="mt-4 p-3 bg-red-50 dark:bg-red-900/20 rounded-lg border-l-4 border-red-500">
+                                        <p class="text-sm text-red-800 dark:text-red-200">
+                                            <strong>⚠️ Seguridad:</strong> Desconectar alimentación principal antes de hacer conexiones. Nunca mezclar cables de datos y alimentación en el mismo conducto.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 4: Configuración -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 bg-purple-50 dark:bg-purple-900/20 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
+                                <span class="bg-purple-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">4</span>
+                                Fase de Configuración y Pruebas
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">4.1 Conexión al DVR</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Conectar BALUN al DVR:</strong> Conectar salida analógica de cada BALUN a entradas correspondientes del DVR (CH1-CH4)</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Conectar monitor:</strong> Usar cable HDMI o VGA para conectar monitor al DVR</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Alimentar DVR:</strong> Conectar fuente de alimentación del DVR a toma eléctrica estabilizada</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Encender sistema:</strong> Activar DVR y verificar LED de funcionamiento</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">4.2 Configuración Inicial</h4>
+                                    <div class="space-y-4">
+                                        <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-blue-800 dark:text-blue-200 mb-2">Configuración de Fecha y Hora</h5>
+                                            <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                                <li>• Acceder al menú principal con usuario admin</li>
+                                                <li>• Configurar zona horaria local</li>
+                                                <li>• Activar sincronización NTP si hay conexión a internet</li>
+                                                <li>• Configurar formato de fecha DD/MM/AAAA</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-green-800 dark:text-green-200 mb-2">Ajuste de Calidad de Video</h5>
+                                            <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                                <li>• Resolución: 1080p (1920x1080) para todas las cámaras</li>
+                                                <li>• Frames por segundo: 15-25 FPS según capacidad de almacenamiento</li>
+                                                <li>• Calidad de compresión: Alta (para mejor detalle)</li>
+                                                <li>• Bitrate: 2-4 Mbps por cámara</li>
+                                            </ul>
+                                        </div>
+                                        <div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
+                                            <h5 class="font-medium text-orange-800 dark:text-orange-200 mb-2">Configuración de Grabación</h5>
+                                            <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                                <li>• Modo continuo: 24 horas los 7 días</li>
+                                                <li>• Detección de movimiento: Activar para alertas</li>
+                                                <li>• Sobrescritura automática: Activar cuando disco esté lleno</li>
+                                                <li>• Backup semanal: Configurar si es necesario</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">4.3 Pruebas de Funcionamiento</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Verificar imagen:</strong> Comprobar que las 4 cámaras muestran imagen clara sin interferencias</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Ajustar enfoque:</strong> Calibrar nitidez de cada lente hasta obtener imagen óptima</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Probar grabación:</strong> Verificar que el sistema grabe correctamente en disco duro</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Test de reproducción:</strong> Comprobar reproducción de grabaciones guardadas</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Verificar detección:</strong> Probar sensibilidad de detección de movimiento</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fase 5: Finalización -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md border border-gray-200 dark:border-gray-700">
+                        <div class="p-6 bg-gray-50 dark:bg-gray-900/20 border-b border-gray-200 dark:border-gray-700">
+                            <h3 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center">
+                                <span class="bg-gray-500 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm font-bold">5</span>
+                                Fase de Finalización y Documentación
+                            </h3>
+                        </div>
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">5.1 Limpieza y Protección</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Sellar conexiones:</strong> Aplicar silicona neutra en conexiones exteriores para protección IP65</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Limpiar lentes:</strong> Usar alcohol isopropílico y paño de microfibra para limpiar ópticas</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Organizar cables:</strong> Sujetar cables sobrantes con precintos, evitando tensiones</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Recoger herramientas:</strong> Limpiar área de trabajo y retirar materiales sobrantes</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">5.2 Documentación del Sistema</h4>
+                                    <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-lg">
+                                        <h5 class="font-medium text-yellow-800 dark:text-yellow-200 mb-3">Crear Manual de Usuario con:</h5>
+                                        <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+                                            <li>• Esquema de ubicación de cada cámara</li>
+                                            <li>• Credenciales de acceso al DVR</li>
+                                            <li>• Instrucciones básicas de operación</li>
+                                            <li>• Procedimientos de respaldo de grabaciones</li>
+                                            <li>• Cronograma de mantenimiento preventivo</li>
+                                            <li>• Contactos de soporte técnico</li>
+                                            <li>• Números de serie de equipos</li>
+                                            <li>• Garantías de componentes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div class="step-item">
+                                    <h4 class="font-semibold text-primary mb-3">5.3 Entrega y Capacitación</h4>
+                                    <ul class="space-y-3 text-sm text-gray-600 dark:text-gray-300 ml-4">
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Demostración del sistema:</strong> Mostrar funcionamiento básico al usuario final</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Entrega de credenciales:</strong> Proporcionar usuarios y contraseñas de acceso</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Explicar mantenimiento:</strong> Enseñar tareas básicas de limpieza y verificación</span>
+                                        </li>
+                                        <li class="flex items-start">
+                                            <span class="text-primary mr-2">•</span>
+                                            <span><strong>Programar primera revisión:</strong> Agendar mantenimiento a los 30 días</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cronograma Resumen -->
+                    <div class="bg-gradient-to-r from-primary/10 to-primary/20 dark:from-primary/20 dark:to-primary/30 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-4">⏱️ Tiempo Estimado de Instalación</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">6-8 horas</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">Instalación básica</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">10-12 horas</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">Instalación completa</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-primary">2-4 horas</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-300">Configuración y pruebas</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.add('hidden'));
+            
+            // Show selected tab content
+            document.getElementById(`${tabName}-content`).classList.remove('hidden');
+            
+            // Update tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('border-primary', 'text-primary');
+                button.classList.add('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+            });
+            
+            document.getElementById(`tab-${tabName}`).classList.remove('border-transparent', 'text-gray-500', 'dark:text-gray-400');
+            document.getElementById(`tab-${tabName}`).classList.add('border-primary', 'text-primary');
+        }
+
+        // Animation for camera cards
+        const cameraCards = document.querySelectorAll('.camera-card');
+        cameraCards.forEach((card, index) => {
+            card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s forwards`;
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+        });
+
+        // Add CSS for animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
